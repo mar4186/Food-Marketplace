@@ -76,6 +76,10 @@ function Login(){
                 </div>
 
                 <Link to='/register' className="button">Register</Link>
+
+                <div className='forgot-password'>
+                    <Link to='/forgot-password'>Forgot Password?</Link>
+                </div>
             </div>
         </div>
     )

@@ -39,6 +39,10 @@
     margin-bottom: 20px;
 }
 
+.forgot-password{
+    text-align: center;
+}
+
 .error-message{
     color: hsl(0, 100%, 50%);
 }

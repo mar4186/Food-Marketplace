@@ -3,14 +3,14 @@ import db from '../config/db.js';
 import bcrypt from "bcrypt";
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
-import verifyToken from '../middleware/authMiddleware.js';
+import { apiLimiter, authLimiter } from '../middleware/rateLimiter.js';
+import { verifyToken, verifyResetToken } from '../middleware/authMiddleware.js';
 
 dotenv.config();
 const router = express.Router();
 
 // Retrieve user's first name
-
-router.get('/me', verifyToken, async (req, res) => {
+router.get('/me', apiLimiter, verifyToken, async (req, res) => {
     try{
         const userId = req.user.user_id;
 
@@ -31,8 +31,7 @@ router.get('/me', verifyToken, async (req, res) => {
 })
 
 // login validation
-
-router.post('/login', async (req, res) => {
+router.post('/login', authLimiter, async (req, res) => {
     try{
         const username = req.body.username;
         const password = req.body.password;
@@ -87,8 +86,7 @@ router.post('/login', async (req, res) => {
 });
 
 // Register account
-
-router.post('/register', async (req, res) => {
+router.post('/register', authLimiter, async (req, res) => {
     try{
         const { firstName, lastName, email, username, password } = req.body;
 
@@ -144,9 +142,97 @@ router.post('/register', async (req, res) => {
     }
 });
 
-// Protected route
+// forgot password
+router.post('/forgot-password', authLimiter, async (req, res) => {
+    try{
+        const email = req.body.email;
 
-router.get('/protected', (req, res) => {
+        if(!email){
+            return res.status(400).json({ message: 'Email is required'});
+        }
+
+        const emailQuery = 'SELECT * FROM users WHERE email = ?';
+
+        const [forgotPasswordData] = await db.query(emailQuery, [email]);
+
+        if(forgotPasswordData.length === 0){
+            return res.status(404).json({ message: 'Email not found'});
+        }
+
+        const user =  forgotPasswordData[0];
+
+        const resetToken = jwt.sign({
+            user_id: user.user_id,
+            purpose: 'password-reset'
+        },
+        process.env.RESET_TOKEN_SECRET,
+        {
+            expiresIn: '10m'
+        }
+        );
+
+        res.status(200).json({
+            message: 'Email found. You may reset your password.',
+            resetToken: resetToken,
+            user: {
+                user: user.user_id,
+                first_name: user.first_name,
+                last_name: user.last_name,
+                email: user.email
+            }
+        });
+    }
+    catch(err){
+        console.error('Forgot password error: ', err);
+        res.status(500).json({ message: 'Unable to process forgot password'})
+    }
+})
+
+// reset password
+router.post('/reset-password', authLimiter, verifyResetToken, async (req, res) => {
+    try{
+        const { newPassword, confirmNewPassword} = req.body;
+        const userId = req.user.user_id;
+
+        const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/;
+
+        if(!newPassword || !confirmNewPassword){
+            return res.status(400).json({ message: 'Password required'})
+        }
+        else if(newPassword.length < 10){
+            return res.status(400).json({ message: 'Password must be at least 10 characters'})
+        }
+        else if(newPassword.length > 64){
+            return res.status(400).json({ message: 'Password too long'})
+        }
+        else if(!passwordRegex.test(newPassword)){
+            return res.status(400).json({ message: 'Password must include at least one letter, number, and a special character'})
+        }
+        else if(newPassword !== confirmNewPassword){
+            return res.status(400).json({ message: 'Passwords do not match'})
+        }
+
+        const salt = 10;
+        const hashedPassword = await bcrypt.hash(newPassword, salt);
+
+        const updateQuery = 'UPDATE users SET password = ? WHERE user_id = ?';
+
+        const [updateData] = await db.query(updateQuery, [hashedPassword, userId]);
+
+        if(updateData.affectedRows === 0){
+            return res.status(404).json({message: 'User not found'});
+        }
+
+        res.status(200).json({message: 'Password resetted successfully!'});
+    }  
+    catch(err){
+        console.error('Reset password error: ', err);
+        res.status(500).json({ message: 'Unable to process reset password'});
+    }
+})
+
+// Protected route
+router.get('/protected', apiLimiter, (req, res) => {
     res.json({
         message: 'You accessed a protected route!',
         user: req.user
