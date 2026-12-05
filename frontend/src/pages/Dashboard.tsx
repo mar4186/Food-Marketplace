@@ -30,6 +30,10 @@ function Dashboard(){
             
             <NavBar/>
 
+            <div className='dashboard-content'>
+                <h1>Welcome {firstName}!</h1>
+            </div>
+
         </div>
     )
 }

@@ -9,8 +9,12 @@ app.use(express.json());
 app.use(cors({origin: process.env.FRONTEND_URL}));
 
 import authRoute from './routes/authRoutes.js';
+import productRoute from './routes/productRoutes.js';
+import walletRoute from './routes/walletRoutes.js';
 
 app.use('/api/auth', authRoute);
+app.use('/api/products', productRoute);
+app.use('/api/wallet', walletRoute);
 
 // Server
 

@@ -9,26 +9,29 @@ import { verifyToken, verifyResetToken } from '../middleware/authMiddleware.js';
 dotenv.config();
 const router = express.Router();
 
-// Retrieve user's first name
+// Retrieve user's name
 router.get('/me', apiLimiter, verifyToken, async (req, res) => {
     try{
         const userId = req.user.user_id;
 
-        const firstNameQuery = 'SELECT first_name FROM users WHERE user_id = ?';
+        const nameQuery = 'SELECT first_name, last_name FROM users WHERE user_id = ?';
 
-        const [firstNameData] = await db.query(firstNameQuery, [userId]);
+        const [nameData] = await db.query(nameQuery, [userId]);
 
-        if(firstNameData.length === 0){
+        if(nameData.length === 0){
             return res.status(404).json({ message: 'User not found'});
         }
 
-        res.status(200).json({ firstName: firstNameData[0].first_name });
+        res.status(200).json({ 
+            firstName: nameData[0].first_name, 
+            lastName: nameData[0].last_name 
+        });
     }
     catch(err){
         console.error('Database error: ', err);
         res.status(500).json({ message: 'Unable to retrieve name'});
     }
-})
+});
 
 // login validation
 router.post('/login', authLimiter, async (req, res) => {
