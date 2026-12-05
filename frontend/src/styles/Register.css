@@ -59,7 +59,7 @@
     margin-bottom: 20px;
 }
 
-.button{
+.btn{
     padding: 20px;
     border: none;
     border-radius: 10px;
@@ -73,11 +73,11 @@
     text-decoration: none;
 }
 
-.button:hover{
+.btn:hover{
     background-color: hsl(4, 100%, 34%);
 }
 
-.button:active{
+.btn:active{
     background-color: hsl(4, 100%, 64%);
 }
 

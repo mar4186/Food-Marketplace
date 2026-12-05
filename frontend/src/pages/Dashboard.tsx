@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+import NavBar from '../components/NavBar';
 import '../styles/Dashboard.css';
 
 function Dashboard(){
@@ -26,9 +27,9 @@ function Dashboard(){
 
     return(
         <div className='dashboard-page'>
-            <div className='header'>
-                <h1>Welcome {firstName}!</h1>
-            </div>
+            
+            <NavBar/>
+
         </div>
     )
 }

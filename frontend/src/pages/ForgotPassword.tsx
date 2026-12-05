@@ -59,10 +59,10 @@ function ForgotPassword(){
                     onChange={(e) => setEmail(e.target.value)}
                 ></input>
 
-                <button type='submit' className='button'>Reset Password</button>
+                <button type='submit' className='btn'>Reset Password</button>
             </form>
 
-            <Link to='/' className="button">Back to Login</Link>
+            <Link to='/' className="btn">Back to Login</Link>
             </div>
         </div>
     );

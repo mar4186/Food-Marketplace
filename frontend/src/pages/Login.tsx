@@ -71,11 +71,11 @@ function Login(){
                             onChange={(e) => setPassword(e.target.value)}
                         ></input>
 
-                        <button className="button" type="submit">Log In</button>
+                        <button className="btn" type="submit">Log In</button>
                     </form>
                 </div>
 
-                <Link to='/register' className="button">Register</Link>
+                <Link to='/register' className="btn">Register</Link>
 
                 <div className='forgot-password'>
                     <Link to='/forgot-password'>Forgot Password?</Link>

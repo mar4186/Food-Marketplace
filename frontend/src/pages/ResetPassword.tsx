@@ -75,7 +75,7 @@ function ResetPassword(){
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
                 ></input>
 
-                <button type='submit'>Reset Password</button>
+                <button className='btn' type='submit'>Reset Password</button>
             </form>
             </div>
         </div>

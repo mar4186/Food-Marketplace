@@ -94,10 +94,10 @@ function Register(){
                         onChange={(e) => setPassword(e.target.value)}
                     ></input>
 
-                    <button className="button" type="submit">Register account</button>
+                    <button className="btn" type="submit">Register account</button>
                 </form>
 
-                <Link to='/' className="button">Back to Login</Link>
+                <Link to='/' className="btn">Back to Login</Link>
             </div>
         </div>
     )

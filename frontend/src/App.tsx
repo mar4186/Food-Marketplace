@@ -5,6 +5,9 @@ import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
+import Bills from './pages/Bills';
+import Wallet from './pages/Wallet';
+import Settings from './pages/Settings';
 
 function App() {
   return (
@@ -15,6 +18,9 @@ function App() {
         <Route path='/forgot-password' element={<ForgotPassword />} />
         <Route path='/reset-password' element={<ResetPassword />} />
         <Route path='/dashboard' element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>} />
+        <Route path='/bills' element={<ProtectedRoute> <Bills /> </ProtectedRoute>} />
+        <Route path='/wallet' element={<ProtectedRoute> <Wallet /> </ProtectedRoute>} />
+        <Route path='/settings' element={<ProtectedRoute> <Settings /> </ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   )
