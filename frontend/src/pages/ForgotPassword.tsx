@@ -7,30 +7,24 @@ function ForgotPassword(){
 
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
+    const [emailMessage, setEmailMessage] = useState('');
+    const [showContinue, setShowContinue] = useState(false);
 
     const navigate = useNavigate();
     const API_URL = import.meta.env.VITE_API_URL;
 
-    const handleForgotPassword = async(e: React.FormEvent<HTMLFormElement>) => {
+    const handleForgotPassword = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         setEmailError('');
+        setEmailMessage('');
 
         try{
             const res = await axios.post(`${API_URL}/auth/forgot-password`, {email});
 
-            const resetToken = res.data.resetToken;
+            setEmailMessage(res.data.message);
 
-            if(!resetToken){
-                setEmailError('Reset token was not received. Please try again');
-            }
-
-            sessionStorage.setItem(
-                'resetToken',
-                resetToken
-            );
-
-            navigate('/reset-password');
+            setShowContinue(true);
         }
         catch(err: any){
             console.error('Forgot password failed: ', err);
@@ -47,9 +41,10 @@ function ForgotPassword(){
                     <p>Enter your email address to reset your password</p>
 
                     {emailError && (<p className='error-message'>{emailError}</p>)}
+                    {emailMessage && (<p className='success-message'>{emailMessage}</p>)}
                 </div>
 
-                <form className='email-form' onSubmit={handleForgotPassword}>
+            <form className='email-form' onSubmit={handleForgotPassword}>
                 <label htmlFor='email-input'>Email</label>
                 <input
                     id='email-input'
@@ -59,8 +54,16 @@ function ForgotPassword(){
                     onChange={(e) => setEmail(e.target.value)}
                 ></input>
 
-                <button type='submit' className='btn'>Reset Password</button>
+                <button type='submit' className='btn'>Send verification code</button>
             </form>
+
+            {showContinue && (
+                <button className='btn' onClick={() => navigate('/verification', {
+                    state: {email}
+                })}>
+                    Continue to verification
+                </button>
+            )}
 
             <Link to='/' className="btn">Back to Login</Link>
             </div>

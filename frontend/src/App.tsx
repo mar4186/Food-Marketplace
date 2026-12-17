@@ -3,6 +3,7 @@ import ProtectedRoute from './ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
+import Verification from './pages/Verification';
 import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
 import Bills from './pages/Bills';
@@ -16,6 +17,7 @@ function App() {
         <Route path='/' element={<Login />} />
         <Route path='/register' element={<Register />} />
         <Route path='/forgot-password' element={<ForgotPassword />} />
+        <Route path='/verification' element={<Verification />} />
         <Route path='/reset-password' element={<ResetPassword />} />
         <Route path='/dashboard' element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>} />
         <Route path='/bills' element={<ProtectedRoute> <Bills /> </ProtectedRoute>} />

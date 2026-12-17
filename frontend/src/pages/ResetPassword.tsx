@@ -56,7 +56,7 @@ function ResetPassword(){
                     {resetSuccess && (<p className='success-message'>{resetSuccess}</p>)}
                 </div>
 
-                <form className='update-password-form' onSubmit={handleResetPassword}>
+            <form className='update-password-form' onSubmit={handleResetPassword}>
                 <label htmlFor='new-password'>New password</label>
                 <input
                     id='new-password'

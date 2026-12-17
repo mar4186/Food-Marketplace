@@ -28,7 +28,7 @@
 .auth-form{
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
 }
 
 #username-input{

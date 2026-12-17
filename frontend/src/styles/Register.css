@@ -32,11 +32,11 @@
 }
 
 .error-message{
-    color: hsl(0, 100%, 50%);
+    color: #ff0000;
 }
 
 .success-message{
-    color: hsl(115, 86%, 28%);
+    color: #14850a;
 }
 
 #first-name-input{
