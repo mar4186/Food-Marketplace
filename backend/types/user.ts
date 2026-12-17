@@ -30,11 +30,11 @@ export interface ResetPasswordRequest{
 }
 
 export interface AuthenticatedUser{
-    user_id: number;
+    userId: number;
     email: string;
 }
 
 export interface ResetTokenUser{
-    user_id: number;
+    userId: number;
     purpose: 'password-reset';
 }

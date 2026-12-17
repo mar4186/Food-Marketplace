@@ -1,5 +1,10 @@
 import type { RowDataPacket } from "mysql2";
 
+export interface ForgotPasswordRow extends RowDataPacket{
+    userId: number,
+    email: string
+}
+
 export interface VerifyOTPRequest{
     email: string;
     otp: string;
