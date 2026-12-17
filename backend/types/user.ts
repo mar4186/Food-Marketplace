@@ -1,27 +1,10 @@
-export interface UserRow{
-    user_id: number;
+export interface User{
+    userId: number;
     firstName: string;
     lastName: string;
     email: string;
     username: string;
     password: string;
-}
-
-export interface LoginRequest{
-    username: string;
-    password: string;
-}
-
-export interface RegisterRequest{
-    firstName: string;
-    lastName: string;
-    email: string;
-    username: string;
-    password: string;
-}
-
-export interface ForgotPasswordRequest{
-    email: string;
 }
 
 export interface ResetPasswordRequest{
@@ -29,12 +12,15 @@ export interface ResetPasswordRequest{
     confirmNewPassword: string;
 }
 
-export interface AuthenticatedUser{
-    userId: number;
-    email: string;
-}
-
 export interface ResetTokenUser{
     userId: number;
     purpose: 'password-reset';
 }
+
+export type LoginRequest = Pick<User, 'username' | 'password'>;
+
+export type RegisterRequest = Pick<User, 'firstName' | 'lastName' | 'email' | 'username' | 'password'>;
+
+export type ForgotPasswordRequest = Pick<User, 'email'>;
+
+export type AuthenticatedUser = Pick<User, 'userId' | 'email'>;

@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import type { UserRow, LoginRequest, RegisterRequest, ForgotPasswordRequest, ResetPasswordRequest } from '../types/user.js';
+import type { User, LoginRequest, RegisterRequest, ForgotPasswordRequest, ResetPasswordRequest } from '../types/user.js';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2';
 import db from '../config/db.js';
 import bcrypt from "bcrypt";
@@ -10,8 +10,8 @@ import { env } from '../config/env.js';
 import type { OTPRow, UserIdRow, VerifyOTPRequest, ForgotPasswordRow } from '../types/auth.js';
 
 interface UserNameRow extends RowDataPacket{
-    first_name: string,
-    last_name: string
+    firstName: string,
+    lastName: string
 }
 
 export const me = async (req: Request, res: Response): Promise<void> => {
@@ -53,21 +53,21 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response): 
         const username = req.body.username;
         const password = req.body.password;
 
-        if(!username){
+        if(!username.trim() || typeof username !== 'string'){
             res.status(400).json({ message: 'Username is required'});
             return;
         }
-        else if(!password || typeof password !== 'string'){
+        else if(!password.trim() || typeof password !== 'string'){
             res.status(400).json({ message: 'Password is required'});
             return;
         }
 
         const loginQuery = `
-        SELECT * 
+        SELECT user_id, username, password, first_name, last_name, email 
         FROM users 
         WHERE username = ?`;
 
-        const [loginData] = await db.query<(UserRow & RowDataPacket)[]>(loginQuery, [username]);
+        const [loginData] = await db.query<(User & RowDataPacket)[]>(loginQuery, [username]);
 
         const user = loginData[0];
 
@@ -84,7 +84,7 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response): 
         }
 
         const accessToken = jwt.sign({
-            user_id: user.user_id,
+            userId: user.user_id,
             email: user.email
         }, 
         env.ACCESS_TOKEN_SECRET,
@@ -94,11 +94,11 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response): 
 
         res.status(200).json({ 
             message: 'Login successful',
-            accessToken: accessToken,
+            accessToken,
             user: {
-                user_id: user.user_id,
-                first_name: user.first_name,
-                last_name: user.last_name,
+                userId: user.user_id,
+                firstName: user.first_name,
+                lastName: user.last_name,
                 email: user.email,
             },
         });
@@ -316,7 +316,7 @@ export const verifyOtp = async (req: Request<{}, {}, VerifyOTPRequest>, res: Res
         }
 
         const resetToken = jwt.sign({
-            user_id: userId,
+            userId,
             purpose: 'password-reset'
         },
         env.RESET_TOKEN_SECRET,
